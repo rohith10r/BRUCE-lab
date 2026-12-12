@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Batman — black suit, crimson backdrop */
+  --bg-base: #050505;
+  --bg-panel: #0b0909;
+  --bg-raised: #151111;
+  --border: #2b1618;
+  --text-primary: #ece8e8;
+  --text-muted: #948b8b;
+  /* crimson */
+  --accent: #e31b23;
+  --accent-glow: #9f1118;
+  --success: #3fcf68;
+  --warn: #f0b429;
+  --danger: #ff5c5c;
+  --terminal-bg: #040303;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* black base + red streaks (like the reference backdrop) + bat watermark */
+body {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% -8%, rgba(227, 27, 35, 0.16), transparent 62%),
+    radial-gradient(ellipse 45% 35% at 88% 100%, rgba(227, 27, 35, 0.07), transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(227, 27, 35, 0.035) 0 2px,
+      transparent 2px 10px
+    );
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: Inter, system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* faint bat-signal behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128.7 68.138'%3E%3Cpath fill='%23ffffff' d='M 64.261,50.255 C 64.261,50.255 61.491,47.575 59.916,46.475 58.568,45.526 57.098,44.746 55.599,44.066 53.89,43.286 52.102,42.676 50.3,42.146 48.555,41.636 46.782,41.176 44.98,40.926 43.482,40.716 41.962,40.716 40.45,40.696 38.591,40.676 34.874,40.836 34.874,40.836 34.874,40.836 33.309,38.616 32.386,37.626 31.458,36.626 30.469,35.666 29.34,34.906 28.147,34.106 26.809,33.516 25.465,33.006 24.056,32.466 22.6,32.016 21.11,31.776 19.605,31.536 18.064,31.546 16.541,31.596 15.137,31.646 12.352,32.046 12.352,32.046 12.352,32.046 14.586,29.716 15.75,28.596 17.329,27.076 18.858,25.486 20.612,24.176 22.11,23.056 23.79,22.196 25.407,21.256 27.14,20.246 30.663,18.326 30.663,18.326 30.663,18.326 32.457,20.166 33.444,20.986 34.64,21.976 35.919,22.876 37.231,23.706 38.526,24.526 39.873,25.276 41.252,25.946 42.745,26.676 44.281,27.326 45.844,27.886 47.33,28.426 48.843,28.896 50.38,29.266 51.866,29.626 54.895,30.066 54.895,30.066 54.895,30.066 55.233,28.266 55.443,27.376 55.776,25.966 56.571,23.186 56.571,23.186 56.987,24.606 57.402,26.036 57.818,27.456 57.818,27.456 62.111,27.506 64.261,27.506 66.401,27.506 70.691,27.456 70.691,27.456 71.121,25.976 71.541,24.486 71.971,23.006 71.971,23.006 72.661,25.966 72.991,27.456 73.181,28.326 73.541,30.066 73.541,30.066 73.541,30.066 76.751,29.626 78.321,29.266 80.011,28.876 81.671,28.386 83.301,27.796 84.771,27.266 86.221,26.656 87.621,25.946 88.981,25.256 90.291,24.466 91.551,23.616 92.711,22.836 93.821,21.976 94.901,21.076 95.931,20.216 97.871,18.356 97.871,18.356 97.871,18.356 101.66,20.166 103.46,21.256 104.91,22.136 106.27,23.166 107.64,24.176 109.14,25.286 110.68,26.356 112.06,27.616 113.61,29.026 116.35,32.206 116.35,32.206 116.35,32.206 113.8,31.686 112.51,31.596 110.99,31.496 109.46,31.516 107.95,31.696 106.5,31.876 105.04,32.156 103.67,32.656 102.02,33.256 100.44,34.076 99.001,35.076 97.851,35.876 96.811,36.856 95.871,37.896 95.041,38.806 93.681,40.856 93.681,40.856 93.681,40.856 90.831,40.616 89.401,40.606 87.511,40.586 85.601,40.596 83.721,40.836 81.921,41.066 80.141,41.446 78.401,41.966 76.641,42.496 74.941,43.206 73.281,43.976 71.581,44.766 69.881,45.586 68.341,46.655 66.851,47.695 64.261,50.255 64.261,50.255 Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center 38%;
+  background-size: min(62vw, 760px) auto;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: rgba(227, 27, 35, 0.4);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-edge bg-raised px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-black hover:bg-accent-glow hover:text-white;
+  }
+  .btn-danger {
+    @apply border-edge text-bad hover:border-bad;
+  }
+  .input {
+    @apply w-full rounded-md border border-edge bg-base px-2.5 py-1.5 text-sm text-ink outline-none placeholder:text-muted focus:border-accent;
+  }
+  .card {
+    @apply rounded-lg border border-edge bg-panel;
+  }
+  .label {
+    @apply text-[10px] font-semibold uppercase tracking-wider text-muted;
+  }
+}
+
+.xterm {
+  padding: 8px;
+}
+
+.allotment-split-view {
+  background: var(--border) !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

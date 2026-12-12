@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  ctf-hub-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ctf-hub-dev
+    ports:
+      - "4781:4781"
+      - "5173:5173"
+    volumes:
+      - ctf-data:/app/data
+      - ./apps/server:/app/server:ro
+      - ./apps/web:/app/web:ro
+    environment:
+      - NODE_ENV=development
+      - PORT=4781
+      - WEB_PORT=5173
+    command: >
+      sh -c "
+        cd /app/server && npm install &&
+        cd /app/web && npm install &&
+        (cd /app/server && node src/index.js) &
+        (cd /app/web && npx vite --port 5173 --host 0.0.0.0)
+      "
+    stdin_open: true
+    tty: true
+
+volumes:
+  ctf-data:
+    driver: local

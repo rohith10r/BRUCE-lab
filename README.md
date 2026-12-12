@@ -1,0 +1,425 @@
+# CTF Hub
+
+![CTF Hub Banner](docs/07-banner.png)
+
+*A unified CTF workspace where terminals, tools, AI, and notes are connected in one place.*
+
+---
+
+## Why I Built It
+
+Existing CTF workflows are fragmented: terminals in one window, browser in another, Burp in a third, notes in Notepad, flags in a text file. Switching contexts loses state, breaks flow, and makes it hard to revisit past solves.
+
+CTF Hub unifies everything — terminals, tools, AI, notes, flags, writeups — in one local-first workspace. No cloud, no accounts, no data leaving your machine. Built for solo players and small teams who want a persistent, searchable, AI-assisted CTF environment that respects operational security.
+
+---
+
+## Why CTF Hub?
+
+Most CTF players juggle: terminal tabs, browser, Burp, notes, scripts, flag trackers, and AI chat — all disconnected. CTF Hub unifies them in one offline-first workspace:
+
+- **Terminals** (WSL Kali / PowerShell) with persistent PTY sessions
+- **AI Assistant** (opencode, Claude, OpenAI, DeepSeek) with full challenge context injection
+- **Forensics Lab** — stego, extract, PCAP, crypto, memory, disk analysis
+- **Automation Engine** — multi-step playbooks with live status, flag hunting, timeline
+- **Recon Pipeline** — httpx → ffuf → nuclei chained with live WS updates
+- **RAG Search** — natural language across all your data (FTS5 + embeddings)
+- **Persistent Memory** — writeups, flags, loot, snippets, attempts, time tracking
+- **Backup/Restore** — one-click SQLite snapshots, auto-backup before destructive ops
+
+All local. No cloud. Your data never leaves your machine.
+
+---
+
+## Demo
+
+| Dashboard | Workspace |
+|-----------|-----------|
+| ![Dashboard](docs/01-dashboard.png) | ![Workspace](docs/02-workspace.png) |
+
+| Forensics | Automations |
+|-----------|-------------|
+| ![Forensics](docs/03-forensics.png) | ![Automations](docs/04-automations.png) |
+
+| RAG Search | Help Panel |
+|------------|------------|
+| ![RAG Search](docs/05-rag-search.png) | ![Help Panel](docs/06-help-panel.png) |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Client["🌐 React + Vite (Port 5173)"]
+        UI[UI Components]
+        WS[WebSocket Client]
+        AI[AI Chat Panel]
+        RAG[RAG Search]
+    end
+
+    subgraph Server["⚙️ Fastify + SQLite (Port 4781)"]
+        API[REST API]
+        WS_SRV[WebSocket Server]
+        AUT[Automation Engine]
+        FLAG[Flag Hunter]
+        RAG_SRV[RAG / FTS5]
+        PROXY[HTTP Proxy / Repeater]
+        FS[Forensics Tools]
+    end
+
+    subgraph Data["💾 Persistence"]
+        DB[(SQLite WAL)]
+        BKP[data/backups/]
+        EVD[data/evidence/]
+    end
+
+    Client -->|WS /events| WS_SRV
+    Client -->|REST| API
+    Client -->|WS /ws/terminal| Server
+    AI -->|context| RAG_SRV
+    RAG -->|query| RAG_SRV
+    AUT -->|spawn| Server
+    FLAG -->|scan| DB
+    PROXY -->|traffic| FLAG
+    FS -->|tools| Server
+    API --> DB
+    AUT --> DB
+    FLAG --> DB
+    RAG_SRV --> DB
+    DB -.->|VACUUM INTO| BKP
+    FS -.->|files| EVD
+```
+
+---
+
+## Connecting WSL Kali & AI Agents
+
+### WSL Kali (for Terminal, Forensics, Automation, Recon)
+
+CTF Hub's terminal, forensics tools, automation engine, and recon pipelines run commands in **WSL Kali** by default. You need a working Kali WSL instance with the toolset installed.
+
+#### 1. Install Kali WSL
+```powershell
+# In PowerShell (Admin)
+wsl --install -d kali-linux
+# Or from Microsoft Store: "Kali Linux"
+```
+
+#### 2. Install Toolset (inside Kali)
+```bash
+# Run inside Kali WSL
+sudo apt update && sudo apt install -y \
+  nmap gobuster ffuf nuclei httpx \
+  zsteg steghide binwalk foremost scalpel \
+  tshark exiftool imagemagick stegdetect \
+  python3 python3-pip golang-go \
+  ruby ruby-dev libsqlite3-dev \
+  build-essential curl wget unzip
+
+# Go tools (nuclei, httpx, ffuf, gobuster)
+go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
+go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
+go install -v github.com/ffuf/ffuf/v2@latest
+go install -v github.com/OJ/gobuster/v3@latest
+
+# Python tools
+pip3 install --break-system-packages \
+  requests urllib3 colorama
+
+# Verify
+nmap --version && nuclei -version && ffuf -V && gobuster version
+```
+
+#### 3. Verify CTF Hub Detects It
+- Open CTF Hub → **Workbench** → New Terminal tab
+- Select **"Kali WSL"** from shell dropdown
+- Run `whoami` → should show your Kali user
+
+> **Tip**: If Kali isn't detected, ensure `wsl.exe` is in your Windows PATH and Kali is the default distro (`wsl --set-default kali-linux`).
+
+---
+
+### AI Agents (Multi-Model Support)
+
+CTF Hub supports four AI providers. Each maintains its own thread, session, and context.
+
+| Provider | Setup | Cost | Best For |
+|----------|-------|------|----------|
+| **opencode** | Built-in (local) | Free | General CTF, code, no API key needed |
+| **Claude Code** | `claude-code` CLI | Free tier | Reasoning, multi-step, large context |
+| **OpenAI** | API key in env | Pay-per-token | GPT-4o, fast, reliable |
+| **DeepSeek** | API key in env | Pay-per-token | Coding, math, cheap |
+
+#### 1. opencode (Default — Works Out of the Box)
+No setup required. Select "opencode" in the AI panel → starts local server automatically.
+
+#### 2. Claude Code
+```bash
+# Install
+npm install -g @anthropic-ai/claude-code
+
+# Authenticate (opens browser)
+claude-code auth login
+
+# Verify
+claude-code --version
+```
+In CTF Hub: Select "Claude" in AI panel → auto-detects `claude-code` in PATH.
+
+#### 3. OpenAI / DeepSeek (API Keys)
+```bash
+# Windows (PowerShell)
+$env:OPENAI_API_KEY = "sk-..."
+$env:DEEPSEEK_API_KEY = "sk-..."
+
+# Or add to shell profile (~/.bashrc, ~/.zshrc, or Windows Environment Variables)
+export OPENAI_API_KEY="sk-..."
+export DEEPSEEK_API_KEY="sk-..."
+```
+Restart CTF Hub server after setting keys. Select provider in AI panel → streams from API.
+
+#### 4. Agent Mode (Autonomous Tool Use)
+- Toggle **"Agent"** in AI input area
+- Model gets: HTTP client, fuzzer, all MCP tools (nmap, nuclei, ffuf, etc.)
+- Up to 6 rounds, checkpointed per round, resumable after crash
+- Progress visible in **Automations** → Agent Runs
+
+> **Tip**: For hard challenges, enable Agent + set challenge status to **"Stuck"** → AI receives hard-challenge directive (step-by-step, avoid dead ends, solve prereqs first).
+
+---
+
+### MCP Servers (Extended Tool Access)
+CTF Hub can talk to MCP servers for additional tools:
+
+```bash
+# Example: Playwright MCP (browser automation)
+npx @playwright/mcp@latest
+
+# Example: Custom pentest MCP
+# See apps/server/mcp.js for registration
+```
+
+Register in `apps/server/mcp.js` → tools appear in Agent mode automatically.
+
+---
+
+## Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| "Kali not found" | `wsl --set-default kali-linux`; restart CTF Hub |
+| "Command not found: nuclei" | Install Go tools inside Kali (see WSL setup) |
+| "AI agent not found" | Ensure binary is in PATH or API key is set; restart server |
+| "WebSocket connection failed" | Server not running (`node src/index.js` on 4781) |
+| "Port 5173 in use" | `npx kill-port 5173` or change vite port |
+
+---
+
+## Quick Start** (moved below WSL/AI sections)
+
+---
+
+## Project Structure
+
+```
+ctf-hub/
+├── apps/
+│   ├── server/          # Fastify + SQLite (ESM)
+│   │   ├── src/
+│   │   │   ├── index.js           # Entry, WS, static
+│   │   │   ├── db.js              # SQLite + migrations + FTS5
+│   │   │   ├── flags.js           # Flag hunter + custom patterns
+│   │   │   ├── context.js         # AI context builder
+│   │   │   ├── automations.js     # Playbook executor
+│   │   │   ├── routes/
+│   │   │   │   ├── api.js         # Challenges, flags, notes, etc.
+│   │   │   │   ├── proxy.js       # HTTP proxy + repeater
+│   │   │   │   ├── forensics.js   # File upload + analysis
+│   │   │   │   └── scans.js       # Recon pipelines
+│   │   │   └── trash.js / backup.js
+│   │   └── package.json
+│   │
+│   └── web/             # React 18 + Vite + Tailwind
+│       ├── src/
+│       │   ├── components/
+│       │   │   ├── Challenges.jsx     # CRUD + tools sidebar
+│       │   │   ├── Workbench.jsx      # PTY terminals + AI chat
+│       │   │   ├── Forensics.jsx      # 9 analysis tabs
+│       │   │   ├── Automations.jsx    # Playbook runner
+│       │   │   ├── Recon.jsx          # Chained scans
+│       │       │   ├── AIChat.jsx     # Multi-model + context
+│       │       │   ├── Memory.jsx     # Writeup library
+│       │       │   ├── FlagsVault.jsx # Auto-hunted flags
+│       │       │   ├── LootVault.jsx  # Credential store
+│       │       │   ├── Snippets.jsx   # Command templates
+│       │       │   ├── Alerts.jsx     # Notification center
+│       │       │   └── HelpPanel.jsx  # 13-section guide
+│       │   ├── api.js         # fetch wrapper
+│       │   ├── bat.js         # Logo SVG
+│       │   └── index.css      # Theme + components
+│       └── package.json
+│
+├── data/                  # SQLite + backups + evidence (gitignored)
+├── tests/                 # Playwright E2E
+├── docker-compose.yml
+├── Dockerfile
+├── .github/workflows/ci.yml
+└── README.md
+```
+
+---
+
+## Features in Depth
+
+### 🤖 AI Assistant (Your Choice)
+
+CTF Hub works with any AI agent — local CLI (opencode, Claude Code) or API-based (OpenAI, DeepSeek, custom). The UI provides a model selector; configure your preferred agent once.
+
+**Agent Mode** (autonomous tool use):
+- Toggle **"Agent"** in AI input area
+- Model gets: HTTP client, fuzzer, all MCP tools (nmap, nuclei, ffuf, etc.)
+- Up to 6 rounds, checkpointed per round, resumable after crash
+- Progress visible in **Automations** → Agent Runs
+
+> **Tip**: For hard challenges, enable Agent + set challenge status to **"Stuck"** → AI receives hard-challenge directive (step-by-step, avoid dead ends, solve prereqs first).
+
+### 🔬 Forensics Lab (9 Tabs)
+| Tab | Tools | Output |
+|-----|-------|--------|
+| Files | `file`, `strings`, `hexdump`, entropy | Triage verdict + hashes |
+| Stego | `zsteg`, `steghide`, `exiftool` | Hidden data, metadata |
+| Extract | `binwalk`, `foremost`, `scalpel` | Carved files + auto flag hunt |
+| PCAP | `tshark` | DNS, HTTP, TLS, creds, files |
+| Crypto | `openssl`, custom | RSA, JWT, hashes, base64/hex blobs |
+| Image | `exiftool`, `identify`, `stegdetect` | EXIF, dimensions, stego detect |
+| Decrypt | XOR, RC4, AES-ECB/CBC/CTR | Key sweep + auto analyze |
+| YARA | Built-in + custom rules | Malware classification |
+| Machines | Virtual targets | Bind → injects into AI context |
+
+### ⚡ Automation Engine
+- **Playbooks**: Multi-step, `{{TARGET}}` variable substitution, fail-fast on unresolved vars
+- **Shells**: Kali WSL or PowerShell per playbook
+- **Live UI**: Per-step status dots, expandable output, duration, history
+- **Safety**: 120s timeout, 256KB output cap, abort-on-fail, 409 on concurrent runs
+- **Side Effects**: Flag hunt per step + timeline + WS broadcast
+
+### 🔍 RAG Search (FTS5)
+- **Indexed**: challenges, solutions, evidence, snippets, loot, flags, automations, machines, timeline
+- **Query**: Natural language → ranked by TF/IDF + recency + exact phrase boost
+- **AI Integration**: `buildHubContext()` runs RAG on challenge title+category+infra → injects top matches
+
+### 🧠 Memory / Persistence
+| Store | What | Retention |
+|-------|------|-----------|
+| `ai_messages` | All chat history (per provider) | 5000 msgs/provider |
+| `ai_usage` | Token counts | 5000 entries |
+| `solutions` | Writeups (Markdown + embeddings) | Forever |
+| `flags` | Vaulted + verified | Forever |
+| `loot` | Creds/hashes/tokens | Forever |
+| `attempts` | Wrong flags + failed payloads | Forever |
+| `timeline` | Terminal commands per session | Forever |
+| `submissions` | Flag verify attempts | Forever |
+
+**Soft Delete**: 7 tables (`challenges`, `evidence`, `flags`, `loot`, `notes`, `solutions`, `snippets`) → `deleted_at` timestamp, recoverable via Trash API, excluded from search automatically.
+
+### 💾 Backup & Restore
+- **Manual**: TopBar → Backup → downloads `ctf-hub-backup-<ts>.db`
+- **Auto**: Before every trash purge (aborts purge if backup fails)
+- **Prune**: Keeps newest 10 in `data/backups/`
+- **Restore**: `cp backup.db data/ctf-hub.db && node src/index.js`
+
+---
+
+## Testing
+
+```bash
+# Unit / integration (11 suites, 316 tests)
+node test-trash.mjs
+node test-automations.mjs
+node test-e2e.mjs
+node test-new-features.mjs
+node test-forensics.mjs
+node test-flaghunter.mjs
+node test-pwn.mjs
+node test-recon.mjs
+node test-agent-runs.mjs
+node test-backup.mjs
+node test-hardfeatures.mjs
+
+# E2E (Playwright)
+npx playwright test tests/rag-search.spec.js
+```
+
+All 318 tests pass in CI.
+
+---
+
+## Development
+
+```bash
+# Lint + typecheck (add to package.json)
+npm run lint
+npm run typecheck
+
+# Watch mode
+cd apps/web && npx vite
+cd apps/server && node --watch src/index.js
+```
+
+---
+
+## Roadmap
+
+- [ ] Team workspace (shared DB + real-time cursors)
+- [ ] n8n integration for visual playbook builder
+- [ ] CTF platform sync (HTB/THM API)
+- [ ] Plugin system for custom forensics tools
+- [ ] Mobile-responsive web UI
+
+---
+
+## Security & Ethical Use
+
+> **⚠️ Important: This tool provides a web terminal and runs system commands. Treat it as remote code execution by design.**
+
+### Run locally only
+- **Never expose to the public internet.** Run on `localhost`, a lab network, or behind a VPN.
+- Default ports: `4781` (API/WS), `5173` (web). Do not open these on public interfaces.
+
+### Authentication & Secrets
+- No default passwords. All credentials read from environment variables.
+- Copy `.env.example` → `.env` and set your keys:
+  ```bash
+  cp .env.example .env
+  # Edit .env with your API keys
+  ```
+- Never commit `.env`. It's in `.gitignore`.
+
+### Isolation
+- Commands run in the server process user context (not root in Docker).
+- For stronger isolation, run the Docker container with `--user` and `--cap-drop=ALL`.
+- The terminal PTY runs your shell (Kali WSL / PowerShell) — it inherits your user permissions.
+
+### No Real Targets
+- Example configs, screenshots, and challenge data use placeholder IPs (`10.10.10.x`) and dummy flags (`flag{test}`).
+- Never put real target IPs, credentials, or live CTF flags in configs or screenshots.
+
+### Legal
+- Only use against systems you own or have explicit written permission to test.
+- Unauthorized access is illegal. This tool is for education, CTF practice, and authorized security research.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+## Acknowledgments
+
+- Built with ❤️ for the CTF community
+- Icons: [Lucide](https://lucide.dev/)
+- Terminal: [xterm.js](https://xtermjs.org/)
+- AI: Works with your agent of choice (local CLI or API-based)

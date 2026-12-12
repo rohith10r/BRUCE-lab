@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+apps/web/dist/
+apps/server/public/
+
+# Environment
+.env
+.env.local
+
+# Data (SQLite, backups, evidence)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+test-results/
+coverage/
+*.tsbuildinfo
+
+# Docker
+.docker/
+
+# Vite
+apps/web/.vite/
+
+# Temporary
+*.tmp
+*.temp
+tmp/

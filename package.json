@@ -1,0 +1,23 @@
+{
+  "name": "ctf-hub",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "node -e \"try { require('./fix-rollup.cjs') } catch {}\"",
+    "dev": "node dev.cjs",
+    "dev:server": "npm run dev --workspace apps/server",
+    "dev:web": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspace apps/web",
+    "start": "npm run start --workspace apps/server",
+    "test": "node --test apps/server/test/*.test.mjs",
+    "test:security": "node --test apps/server/test/security.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@rollup/wasm-node": "^4.70.0"
+  }
+}
