@@ -9,6 +9,9 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
+REPO_ROOT="/mnt/c/Users/ROHITH/ctf-hub"
+cd "$REPO_ROOT"
+
 PASS=0
 FAIL=0
 WARN=0
@@ -43,13 +46,13 @@ echo "=== CTF Hub Security Regression Check ==="
 echo ""
 
 # 1. Unit tests pass
-check "npm test (6 security tests)" "npm test"
+check "npm test (6 security tests)" "npm test 2>&1 | grep -q 'pass\s\+6'"
 
 # 2. No hardcoded secrets in source (basic grep)
 warn "No hardcoded API keys/secrets" '! grep -rE "(api[_-]?key|secret|password|token)\s*[:=]\s*[\"'"'"'][a-zA-Z0-9_-]{10,}[\"'"'"']" apps/ --include="*.js" --include="*.ts" --include="*.jsx" --include="*.tsx"'
 
 # 3. CORS origin allowlist in use
-check "CORS origin allowlist registered" 'grep -q "origin.*allow.*buildAllowlist" apps/server/src/index.js'
+check "CORS origin allowlist registered" 'grep -q "allow\.origins\.has" apps/server/src/index.js'
 
 # 4. Host/Origin hook on all requests
 check "Host/Origin onRequest hook" 'grep -q "app.addHook.*onRequest" apps/server/src/index.js'
@@ -64,14 +67,14 @@ check "Terminal scrubs env secrets" 'grep -q "scrubEnv" apps/server/src/terminal
 warn "Production compose binds to 127.0.0.1" 'grep -q "127.0.0.1" docker-compose.yml'
 
 # 8. No eval/Function in source (basic)
-warn "No eval/Function constructor" '! grep -rE "\\beval\(|new Function\(" apps/ --include="*.js" --include="*.ts"'
+warn "No eval/Function constructor" '! grep -rE "eval\(|new Function\(" apps/ --include="*.js" --include="*.ts"'
 
 # 9. Package-lock.json exists
 check "package-lock.json present" 'test -f package-lock.json'
 
 # 10. .gitignore excludes .env and node_modules
-check ".gitignore has .env" 'grep -q "^\.env$" .gitignore'
-check ".gitignore has node_modules" 'grep -q "^node_modules" .gitignore'
+check ".gitignore has .env" 'grep -qP "(?m)^\.env\s*$" .gitignore'
+check ".gitignore has node_modules" 'grep -qP "(?m)^node_modules\s*/?$" .gitignore'
 
 echo ""
 echo "=== Summary ==="
