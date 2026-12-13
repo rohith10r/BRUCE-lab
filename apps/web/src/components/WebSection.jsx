@@ -14,7 +14,7 @@ import {
 import { api } from "../api.js";
 import HttpRepeater from "./HttpRepeater.jsx";
 
-// iframe lives at /proxy/<id>/… — strip that prefix to show the real target path
+// iframe lives at /proxy/<id>/â€¦ â€” strip that prefix to show the real target path
 function stripProxy(pathname) {
   return pathname.replace(/^\/proxy\/-?\d+/, "") || "/";
 }
@@ -115,7 +115,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
 
   const go = (p) => {
     let np = String(p ?? "/").trim() || "/";
-    // bare IP / localhost / host:port pasted without a scheme → assume http://
+    // bare IP / localhost / host:port pasted without a scheme â†’ assume http://
     // (192.168.1.10:8080, 127.0.0.1, localhost:3000, devbox:8000)
     if (!np.startsWith("/") && !/^https?:\/\//i.test(np)) {
       if (
@@ -126,7 +126,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
         np = "http://" + np;
       }
     }
-    // full URL pasted in → browse that origin (through the hub proxy) unless it
+    // full URL pasted in â†’ browse that origin (through the hub proxy) unless it
     // is the challenge's own host, in which case just take its path
     if (/^https?:\/\//i.test(np)) {
       let u;
@@ -157,7 +157,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
     if (!np.startsWith("/")) np = "/" + np;
     setErr("");
     if (!activeBase) {
-      setErr("no target — type an address like 192.168.1.10:8080 or http://host:port above, then Enter");
+      setErr("no target â€” type an address like 192.168.1.10:8080 or http://host:port above, then Enter");
       return;
     }
     setPath(np);
@@ -187,7 +187,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
     } catch {}
   };
 
-  // request-log row → prefilled HTTP repeater (session jar attached on send)
+  // request-log row â†’ prefilled HTTP repeater (session jar attached on send)
   const openInRepeater = (e) => {
     let host = "";
     let scheme = "http";
@@ -214,7 +214,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
         <div>
           <h1 className="text-base font-semibold">Web</h1>
           <p className="text-xs text-muted">
-            live challenge browser — proxied through CTF Hub (iframe-safe, session kept)
+            live challenge browser â€” proxied through Bruce Lab (iframe-safe, session kept)
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -260,7 +260,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
           <Globe size={26} className="text-muted" />
           <p className="text-sm text-ink">No web challenges yet</p>
           <p className="text-xs text-muted">
-            Create one with category <b>web</b> or an <b>http://…</b> URL in infra — it will show
+            Create one with category <b>web</b> or an <b>http://â€¦</b> URL in infra â€” it will show
             up here automatically.
           </p>
         </div>
@@ -310,7 +310,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
                   className="min-w-0 flex-1 bg-transparent text-ink outline-none"
                   value={addr}
                   onChange={(e) => setAddr(e.target.value)}
-                  placeholder="/path?query  ·  or paste 192.168.1.10:8080"
+                  placeholder="/path?query  Â·  or paste 192.168.1.10:8080"
                   spellCheck={false}
                   autoComplete="off"
                   autoCorrect="off"
@@ -323,7 +323,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
             </form>
           </div>
 
-          {/* live challenge — full width */}
+          {/* live challenge â€” full width */}
           <div className="card relative min-h-0 flex-1 overflow-hidden !p-0">
             {frameSrc ? (
               <iframe
@@ -338,22 +338,22 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
               <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
                 <Globe size={24} className="text-muted" />
                 <p className="text-sm text-ink">
-                  {armed ? "no target loaded" : "loading…"}
+                  {armed ? "no target loaded" : "loadingâ€¦"}
                 </p>
                 <p className="text-xs text-muted">
                   set <b>url</b> on the challenge, put <b>http://host:port</b> in infra, or paste a
-                  full <b>http://…</b> URL in the address bar above
+                  full <b>http://â€¦</b> URL in the address bar above
                 </p>
               </div>
             )}
 
-            {/* repeater overlay — opened from a request-log row */}
+            {/* repeater overlay â€” opened from a request-log row */}
             {repeatOpen && (
               <div className="absolute inset-0 z-20 overflow-y-auto bg-base/95 p-2">
                 <div className="mb-1.5 flex items-center justify-between">
                   <span className="label">
-                    HTTP repeater · from request log
-                    {repeatReq ? ` · ${repeatReq.method} ${repeatReq.path}` : ""}
+                    HTTP repeater Â· from request log
+                    {repeatReq ? ` Â· ${repeatReq.method} ${repeatReq.path}` : ""}
                   </span>
                   <button
                     onClick={() => setRepeatOpen(false)}
@@ -372,7 +372,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
             )}
           </div>
 
-          {/* request log — collapsible drawer UNDER the challenge */}
+          {/* request log â€” collapsible drawer UNDER the challenge */}
           <div className="mt-2 shrink-0">
             <button
               onClick={() => setLogOpen((o) => !o)}
@@ -387,7 +387,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
                   <span
                     key={`${e.t}-${i}`}
                     className={`rounded px-1 font-mono text-[9px] font-semibold ${statusClass(e.status)}`}
-                    title={`${e.method} ${e.path} → ${e.status} (${e.ms}ms)`}
+                    title={`${e.method} ${e.path} â†’ ${e.status} (${e.ms}ms)`}
                   >
                     {e.status || "ERR"}
                   </span>
@@ -416,7 +416,7 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
                 </div>
                 {entries.length === 0 && (
                   <p className="px-1 py-1 text-[10px] text-muted">
-                    no requests yet — interact with the page and they appear here
+                    no requests yet â€” interact with the page and they appear here
                   </p>
                 )}
                 {entries.map((e, i) => (
@@ -424,9 +424,9 @@ export default function WebSection({ challengeId, onChallengeId, hidden }) {
                     key={`${e.t}-${i}`}
                     onClick={() => openInRepeater(e)}
                     className="mb-0.5 flex cursor-pointer items-center gap-1.5 rounded px-1 py-0.5 font-mono text-[10px] hover:bg-raised"
-                    title={`${e.method} ${e.path} → ${e.status} (${e.ms}ms, ${e.size}B)${
+                    title={`${e.method} ${e.path} â†’ ${e.status} (${e.ms}ms, ${e.size}B)${
                       e.body ? `\nbody: ${e.body}` : ""
-                    }\nclick → open in HTTP repeater`}
+                    }\nclick â†’ open in HTTP repeater`}
                   >
                     <span
                       className={`w-7 shrink-0 text-right font-semibold ${statusClass(e.status)}`}

@@ -32,7 +32,7 @@ export default function TopBar({ view, setView }) {
         <div className="flex items-center gap-2">
           <span
             className="flex h-6 w-7 items-center justify-center rounded bg-gradient-to-br from-[#e31b23] to-[#6b0d12]"
-            title="CTF Hub"
+            title="Bruce Lab"
           >
             <svg viewBox={BAT_VIEWBOX} className="h-3.5 w-auto fill-black" aria-hidden="true">
               <path d={BAT_PATH} />
