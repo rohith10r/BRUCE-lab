@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# CTF Hub - single image: API + built web UI + common CTF tools.
+# Bruce Lab - single image: API + built web UI + common CTF tools.
 # Run it locally only (see README "Security model").
 
 # ---- 1. Build web UI and install production deps (native modules need a toolchain)

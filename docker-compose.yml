@@ -1,7 +1,7 @@
 services:
-  ctf-hub:
+  bruce-lab:
     build: .
-    container_name: ctf-hub
+    container_name: bruce-lab
     ports:
       # Bind to host loopback ONLY. The app has a web terminal: never publish it
       # on 0.0.0.0 or a LAN/public interface.
@@ -19,3 +19,4 @@ services:
 
 volumes:
   ctf-data:
+

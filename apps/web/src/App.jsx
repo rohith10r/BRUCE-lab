@@ -212,7 +212,7 @@ export default function App() {
         // Start a background Claude agent run if we have an active challenge
         const ch = activeChallenge;
         if (ch) {
-          const prompt = `You are helping with the CTF challenge "${ch.title}" (${ch.platform || "unknown"}). 
+          const prompt = `You are helping with the Bruce Lab challenge "${ch.title}" (${ch.platform || "unknown"}). 
 Category: ${ch.category || "unknown"}. Infrastructure: ${ch.infra || "none provided"}.
 Start by running a quick reconnaissance (nmap top ports, then web enum if HTTP open).
 Report findings as you go. Use tools aggressively.`;
@@ -387,7 +387,7 @@ Report findings as you go. Use tools aggressively.`;
         setTimeout(() => setAiNotice(null), 6000);
         try {
           if (Notification.permission === "granted") {
-            new Notification("CTF Hub — AI reply ready", { body: preview });
+            new Notification("Bruce Lab — AI reply ready", { body: preview });
           }
         } catch {}
       }
@@ -603,3 +603,4 @@ Report findings as you go. Use tools aggressively.`;
     </div>
   );
 }
+

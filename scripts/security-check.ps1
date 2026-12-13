@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    CTF Hub — security regression check (PowerShell version for Windows)
+    Bruce Lab — security regression check (PowerShell version for Windows)
 .DESCRIPTION
     Runs npm test, checks for common security issues, validates config.
     Mirrors scripts/security-check.sh for cross-platform CI.
@@ -46,7 +46,7 @@ function Warn($name, $scriptBlock) {
     }
 }
 
-Write-Host "=== CTF Hub Security Regression Check ==="
+Write-Host "=== Bruce Lab Security Regression Check ==="
 Write-Host ""
 
 # 1. npm test (6 security tests)

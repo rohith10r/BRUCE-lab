@@ -7,7 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(__dirname, "..", "..", "..", "data");
 mkdirSync(dataDir, { recursive: true });
 
-const db = new Database(join(dataDir, "ctf-hub.db"));
+const db = new Database(join(dataDir, "bruce-lab.db"));
 db.pragma("journal_mode = WAL");
 db.pragma("journal_size_limit = 5242880"); // cap WAL at 5MB
 db.pragma("foreign_keys = ON");
@@ -369,3 +369,4 @@ if (seedSnippets.c === 0) {
 }
 
 export default db;
+

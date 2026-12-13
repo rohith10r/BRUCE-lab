@@ -31,7 +31,7 @@ export function backupNow() {
     .toISOString()
     .replace(/[-:T.]/g, "")
     .slice(0, 17); // YYYYMMDDHHMMSSmmm — unique under rapid successive backups
-  const name = `ctf-hub-backup-${ts}.db`;
+  const name = `bruce-lab-backup-${ts}.db`;
   const path = join(BACKUP_DIR, name);
   db.prepare("VACUUM INTO ?").run(path);
   prune();
@@ -71,3 +71,4 @@ export default async function registerBackupRoutes(app) {
     return { files, dir: "data/backups", keep: KEEP };
   });
 }
+

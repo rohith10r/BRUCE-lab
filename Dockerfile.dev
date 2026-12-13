@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# CTF Hub Development - runs both API server and Vite dev server
+# Bruce Lab Development - runs both API server and Vite dev server
 # Use: docker compose -f docker-compose.dev.yml up --build
 
 # ---- 1. Base with all dependencies

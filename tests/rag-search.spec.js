@@ -5,7 +5,7 @@ test('RAG search in Challenges → RAVAGER CORE', async ({ page }) => {
   await page.goto('http://localhost:5173');
   
   // Wait for the app to load
-  await page.waitForSelector('text=CTF Hub', { timeout: 10000 });
+  await page.waitForSelector('text=Bruce Lab', { timeout: 10000 });
   
   // Click on Challenges in sidebar
   await page.click('text=Challenges');
@@ -62,7 +62,7 @@ test('RAG search in Challenges → RAVAGER CORE', async ({ page }) => {
 
 test('RAG search returns multi-source results', async ({ page }) => {
   await page.goto('http://localhost:5173');
-  await page.waitForSelector('text=CTF Hub', { timeout: 10000 });
+  await page.waitForSelector('text=Bruce Lab', { timeout: 10000 });
   
   // Go to Challenges
   await page.click('text=Challenges');

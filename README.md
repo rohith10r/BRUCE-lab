@@ -1,6 +1,6 @@
-# CTF Hub
+# Bruce Lab
 
-![CTF Hub Banner](docs/07-banner.png)
+![Bruce Lab Banner](docs/07-banner.png)
 
 *A unified CTF workspace where terminals, tools, AI, and notes are connected in one place.*
 
@@ -10,13 +10,13 @@
 
 Existing CTF workflows are fragmented: terminals in one window, browser in another, Burp in a third, notes in Notepad, flags in a text file. Switching contexts loses state, breaks flow, and makes it hard to revisit past solves.
 
-CTF Hub unifies everything — terminals, tools, AI, notes, flags, writeups — in one local-first workspace. No cloud, no accounts, no data leaving your machine. Built for solo players and small teams who want a persistent, searchable, AI-assisted CTF environment that respects operational security.
+Bruce Lab unifies everything — terminals, tools, AI, notes, flags, writeups — in one local-first workspace. No cloud, no accounts, no data leaving your machine. Built for solo players and small teams who want a persistent, searchable, AI-assisted CTF environment that respects operational security.
 
 ---
 
-## Why CTF Hub?
+## Why Bruce Lab?
 
-Most CTF players juggle: terminal tabs, browser, Burp, notes, scripts, flag trackers, and AI chat — all disconnected. CTF Hub unifies them in one offline-first workspace:
+Most CTF players juggle: terminal tabs, browser, Burp, notes, scripts, flag trackers, and AI chat — all disconnected. Bruce Lab unifies them in one offline-first workspace:
 
 - **Terminals** (WSL Kali / PowerShell) with persistent PTY sessions
 - **AI Assistant** (opencode, Claude, OpenAI, DeepSeek) with full challenge context injection
@@ -97,7 +97,7 @@ flowchart TB
 
 ### WSL Kali (for Terminal, Forensics, Automation, Recon)
 
-CTF Hub's terminal, forensics tools, automation engine, and recon pipelines run commands in **WSL Kali** by default. You need a working Kali WSL instance with the toolset installed.
+Bruce Lab's terminal, forensics tools, automation engine, and recon pipelines run commands in **WSL Kali** by default. You need a working Kali WSL instance with the toolset installed.
 
 #### 1. Install Kali WSL
 ```powershell
@@ -142,20 +142,20 @@ nmap --version && nuclei -version && ffuf -V && gobuster version
 
 > **Note:** `gdb` and `radare2` may not install without sudo. The PWN panel's **checksec** works either way (pure-Node fallback).
 
-#### 3. Verify CTF Hub Detects It
-- Open CTF Hub → **Workbench** → New Terminal tab
+#### 3. Verify Bruce Lab Detects It
+- Open Bruce Lab → **Workbench** → New Terminal tab
 - Select **"Kali WSL"** from shell dropdown
 - Run `whoami` → should show your Kali user
 
 > **Tip**: If Kali isn't detected, ensure `wsl.exe` is in your Windows PATH and Kali is the default distro (`wsl --set-default kali-linux`).
 
-> **Native vs Docker terminal:** in **native mode** (`start-ctf-hub.ps1`), the Workbench terminal runs `wsl.exe -d kali-linux -- bash -li` — your real Kali user, home files, and PATH. In **Docker mode**, the terminal runs inside the container's minimal shell.
+> **Native vs Docker terminal:** in **native mode** (`start-bruce-lab.ps1`), the Workbench terminal runs `wsl.exe -d kali-linux -- bash -li` — your real Kali user, home files, and PATH. In **Docker mode**, the terminal runs inside the container's minimal shell.
 
 ---
 
 ### AI Agents (Multi-Model Support)
 
-CTF Hub supports four AI providers. Each maintains its own thread, session, and context.
+Bruce Lab supports four AI providers. Each maintains its own thread, session, and context.
 
 | Provider | Setup | Cost | Best For |
 |----------|-------|------|----------|
@@ -178,7 +178,7 @@ claude-code auth login
 # Verify
 claude-code --version
 ```
-In CTF Hub: Select "Claude" in AI panel → auto-detects `claude-code` in PATH.
+In Bruce Lab: Select "Claude" in AI panel → auto-detects `claude-code` in PATH.
 
 #### 3. OpenAI / DeepSeek (API Keys)
 ```bash
@@ -190,7 +190,7 @@ $env:DEEPSEEK_API_KEY = "sk-..."
 export OPENAI_API_KEY="sk-..."
 export DEEPSEEK_API_KEY="sk-..."
 ```
-Restart CTF Hub server after setting keys. Select provider in AI panel → streams from API.
+Restart Bruce Lab server after setting keys. Select provider in AI panel → streams from API.
 
 #### 4. Agent Mode (Autonomous Tool Use)
 - Toggle **"Agent"** in AI input area
@@ -203,7 +203,7 @@ Restart CTF Hub server after setting keys. Select provider in AI panel → strea
 ---
 
 ### MCP Servers (Extended Tool Access)
-CTF Hub can talk to MCP servers for additional tools:
+Bruce Lab can talk to MCP servers for additional tools:
 
 ```bash
 # Example: Playwright MCP (browser automation)
@@ -221,13 +221,13 @@ Register in `apps/server/mcp.js` → tools appear in Agent mode automatically.
 
 | Issue | Fix |
 |-------|-----|
-| "Kali not found" | `wsl --set-default kali-linux`; restart CTF Hub |
+| "Kali not found" | `wsl --set-default kali-linux`; restart Bruce Lab |
 | "Command not found: nuclei" | Install Go tools inside Kali (see WSL setup) |
 | "AI agent not found" | Ensure binary is in PATH or API key is set; restart server |
 | "WebSocket connection failed" | Server not running (`node src/index.js` on 4781) |
 | "Port 5173 in use" | `npx kill-port 5173` or change vite port |
 | "Shortcut does nothing" | Re-run `powershell -ExecutionPolicy Bypass -File create-shortcut.ps1` |
-| "Both ports busy" | Close old console windows, or re-run `start-ctf-hub.ps1` (kills stale listeners first) |
+| "Both ports busy" | Close old console windows, or re-run `start-bruce-lab.ps1` (kills stale listeners first) |
 
 ---
 
@@ -236,11 +236,11 @@ Register in `apps/server/mcp.js` → tools appear in Agent mode automatically.
 ### Desktop Shortcut (Windows) — recommended
 
 ```powershell
-# One-time: creates "CTF Hub" on Desktop + Start Menu
+# One-time: creates "Bruce Lab" on Desktop + Start Menu
 powershell -ExecutionPolicy Bypass -File create-shortcut.ps1
 ```
 
-Then **double-click the "CTF Hub" shortcut**. It will:
+Then **double-click the "Bruce Lab" shortcut**. It will:
 1. Free ports **4781** (API) and **5173** (web) if already in use
 2. Start the API server (`apps/server`, `node src/index.js`) in its own console window
 3. Start the web UI (`apps/web`, `npx vite --port 5173 --host 127.0.0.1`) in its own console window
@@ -251,8 +251,8 @@ Then **double-click the "CTF Hub" shortcut**. It will:
 
 **Manual launch (no shortcut):**
 ```powershell
-powershell -ExecutionPolicy Bypass -File start-ctf-hub.ps1          # also opens browser
-powershell -ExecutionPolicy Bypass -File start-ctf-hub.ps1 -NoBrowser
+powershell -ExecutionPolicy Bypass -File start-bruce-lab.ps1          # also opens browser
+powershell -ExecutionPolicy Bypass -File start-bruce-lab.ps1 -NoBrowser
 ```
 
 > These scripts live at the repo root. If you move the repo, re-run `create-shortcut.ps1` so the shortcut picks up the new path.
@@ -270,7 +270,7 @@ In Docker mode the terminal is the container shell (`bruce@kali`), not your WSL 
 ## Project Structure
 
 ```
-ctf-hub/
+bruce-lab/
 ├── apps/
 │   ├── server/          # Fastify + SQLite (ESM)
 │   │   ├── src/
@@ -321,7 +321,7 @@ ctf-hub/
 
 ### 🤖 AI Assistant (Your Choice)
 
-CTF Hub works with any AI agent — local CLI (opencode, Claude Code) or API-based (OpenAI, DeepSeek, custom). The UI provides a model selector; configure your preferred agent once.
+Bruce Lab works with any AI agent — local CLI (opencode, Claude Code) or API-based (OpenAI, DeepSeek, custom). The UI provides a model selector; configure your preferred agent once.
 
 **Agent Mode** (autonomous tool use):
 - Toggle **"Agent"** in AI input area
@@ -371,10 +371,10 @@ CTF Hub works with any AI agent — local CLI (opencode, Claude Code) or API-bas
 **Soft Delete**: 7 tables (`challenges`, `evidence`, `flags`, `loot`, `notes`, `solutions`, `snippets`) → `deleted_at` timestamp, recoverable via Trash API, excluded from search automatically.
 
 ### 💾 Backup & Restore
-- **Manual**: TopBar → Backup → downloads `ctf-hub-backup-<ts>.db`
+- **Manual**: TopBar → Backup → downloads `bruce-lab-backup-<ts>.db`
 - **Auto**: Before every trash purge (aborts purge if backup fails)
 - **Prune**: Keeps newest 10 in `data/backups/`
-- **Restore**: `cp backup.db data/ctf-hub.db && node src/index.js`
+- **Restore**: `cp backup.db data/bruce-lab.db && node src/index.js`
 
 ---
 

@@ -334,7 +334,7 @@ export default function HelpPanel({ open, onClose }) {
         <div className="flex items-center justify-between border-b border-edge px-5 py-3">
           <span className="flex items-center gap-2 label text-sm">
             <BookOpen size={16} />
-            CTF Hub — Complete Guide
+            Bruce Lab — Complete Guide
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -395,9 +395,10 @@ export default function HelpPanel({ open, onClose }) {
           <span>·</span>
           <span>{SECTIONS.length} sections</span>
           <span>·</span>
-          <span className="text-accent">🔐 crafted by rohith — CTF Hub</span>
+          <span className="text-accent">🔐 crafted by rohith — Bruce Lab</span>
         </div>
       </div>
     </div>
   );
 }
+

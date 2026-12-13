@@ -25,7 +25,7 @@ function buildReport(s) {
     lines.push("");
   }
   if (s.writeup) lines.push(`## Writeup\n\n${s.writeup}\n`);
-  lines.push("---\n*Exported from CTF Hub*");
+  lines.push("---\n*Exported from Bruce Lab*");
   return lines.join("\n");
 }
 
@@ -383,3 +383,4 @@ export default function Memory({ onOpenChallenge }) {
     </div>
   );
 }
+

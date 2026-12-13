@@ -863,7 +863,7 @@ export default async function routes(app) {
       for (const t of timeline) L.push(t.command);
       L.push("```", "");
     }
-    L.push("---", "*Exported from CTF Hub*");
+    L.push("---", "*Exported from Bruce Lab*");
 
     reply.header("Content-Type", "text/markdown; charset=utf-8");
     reply.header(
@@ -951,3 +951,4 @@ export default async function routes(app) {
     }
   });
 }
+

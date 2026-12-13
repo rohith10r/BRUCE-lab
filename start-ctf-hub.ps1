@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    CTF Hub launcher - starts API (4781) + web (5173) and opens the browser.
+    Bruce Lab launcher - starts API (4781) + web (5173) and opens the browser.
 .DESCRIPTION
     Native mode: the app terminal spawns your real WSL Kali (wsl.exe -d kali-linux).
     Safe to re-run: kills anything already listening on 4781/5173 first.
@@ -11,7 +11,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $serverDir = Join-Path $root 'apps\server'
 $webDir = Join-Path $root 'apps\web'
 
-Write-Host "CTF Hub launcher" -ForegroundColor Cyan
+Write-Host "Bruce Lab launcher" -ForegroundColor Cyan
 Write-Host "Root: $root"
 
 # --- free ports ---
@@ -74,4 +74,5 @@ if (-not $NoBrowser) {
 
 Write-Host ""
 Write-Host "Two console windows hold the servers - keep them open." -ForegroundColor Gray
-Write-Host "Close them to stop CTF Hub." -ForegroundColor Gray
+Write-Host "Close them to stop Bruce Lab." -ForegroundColor Gray
+

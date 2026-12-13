@@ -16,7 +16,7 @@ import { join, dirname, basename, extname } from "path";
 import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-// routes/ → src → server → apps → ctf-hub root
+// routes/ → src → server → apps → bruce-lab root
 const dataDir = join(__dirname, "..", "..", "..", "..", "data");
 const EVIDENCE_DIR = join(dataDir, "evidence");
 mkdirSync(EVIDENCE_DIR, { recursive: true });
@@ -933,3 +933,4 @@ export default async function registerForensicsRoutes(app) {
     };
   });
 }
+

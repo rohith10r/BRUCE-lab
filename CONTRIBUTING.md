@@ -1,4 +1,4 @@
-# Contributing to CTF Hub
+# Contributing to Bruce Lab
 
 Thanks for wanting to contribute! This project welcomes PRs for bug fixes, new features, documentation, and tool integrations.
 
@@ -6,8 +6,8 @@ Thanks for wanting to contribute! This project welcomes PRs for bug fixes, new f
 
 ```bash
 # Fork & clone
-git clone https://github.com/yourname/ctf-hub.git
-cd ctf-hub
+git clone https://github.com/yourname/bruce-lab.git
+cd bruce-lab
 
 # Install deps
 cd apps/server && npm install

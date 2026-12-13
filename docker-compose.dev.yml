@@ -1,11 +1,11 @@
 version: '3.8'
 
 services:
-  ctf-hub-dev:
+  bruce-lab-dev:
     build:
       context: .
       dockerfile: Dockerfile.dev
-    container_name: ctf-hub-dev
+    container_name: bruce-lab-dev
     hostname: kali
     ports:
       - "127.0.0.1:4781:4781"

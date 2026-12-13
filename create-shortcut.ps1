@@ -1,19 +1,19 @@
 <#
 .SYNOPSIS
-    Creates the "CTF Hub" desktop shortcut (and Start Menu entry) that runs start-ctf-hub.ps1.
+    Creates the "Bruce Lab" desktop shortcut (and Start Menu entry) that runs start-bruce-lab.ps1.
 #>
 param()
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$launcher = Join-Path $root 'start-ctf-hub.ps1'
+$launcher = Join-Path $root 'start-bruce-lab.ps1'
 
 if (-not (Test-Path $launcher)) {
-    Write-Error "start-ctf-hub.ps1 not found at $launcher"
+    Write-Error "start-bruce-lab.ps1 not found at $launcher"
     exit 1
 }
 
 $desktop = [Environment]::GetFolderPath('Desktop')
-$startMenu = Join-Path ([Environment]::GetFolderPath('Programs')) 'CTF Hub'
+$startMenu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Bruce Lab'
 
 $WshShell = New-Object -ComObject WScript.Shell
 
@@ -32,15 +32,16 @@ function New-CtfShortcut($path, $description) {
 }
 
 # Desktop shortcut
-$desktopLnk = Join-Path $desktop 'CTF Hub.lnk'
-New-CtfShortcut $desktopLnk 'Start CTF Hub (API + web) and open the browser'
+$desktopLnk = Join-Path $desktop 'Bruce Lab.lnk'
+New-CtfShortcut $desktopLnk 'Start Bruce Lab (API + web) and open the browser'
 
 # Start Menu shortcut
 if (-not (Test-Path $startMenu)) {
     New-Item -ItemType Directory -Path $startMenu -Force | Out-Null
 }
-$menuLnk = Join-Path $startMenu 'CTF Hub.lnk'
-New-CtfShortcut $menuLnk 'Start CTF Hub (API + web) and open the browser'
+$menuLnk = Join-Path $startMenu 'Bruce Lab.lnk'
+New-CtfShortcut $menuLnk 'Start Bruce Lab (API + web) and open the browser'
 
 Write-Host ""
-Write-Host "Done. Double-click 'CTF Hub' on your Desktop (or Start Menu) to launch." -ForegroundColor Cyan
+Write-Host "Done. Double-click 'Bruce Lab' on your Desktop (or Start Menu) to launch." -ForegroundColor Cyan
+

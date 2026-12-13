@@ -118,4 +118,5 @@ app.listen({ port: PORT, host: HOST }).catch((err) => {
   process.exit(1);
 });
 
-console.log(`ctf-hub server → http://localhost:${PORT} (bound ${HOST})`);
+console.log(`bruce-lab server → http://localhost:${PORT} (bound ${HOST})`);
+

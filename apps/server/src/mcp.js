@@ -179,7 +179,7 @@ class McpClient {
       {
         protocolVersion: "2024-11-05",
         capabilities: {},
-        clientInfo: { name: "ctf-hub", version: "1.0.0" },
+        clientInfo: { name: "bruce-lab", version: "1.0.0" },
       },
       20000
     );
@@ -309,7 +309,7 @@ async function builtinHttpFuzz(args) {
 const BUILTIN_TOOLS = {
   http_request: {
     description:
-      "Send a raw HTTP request (CTF Hub repeater). Use for GET/POST to the challenge target, cookie/header manipulation, auth bypass attempts. Returns status, headers, body.",
+      "Send a raw HTTP request (Bruce Lab repeater). Use for GET/POST to the challenge target, cookie/header manipulation, auth bypass attempts. Returns status, headers, body.",
     inputSchema: {
       type: "object",
       properties: {
@@ -429,3 +429,4 @@ export function registerMcpRoutes(app) {
     }
   });
 }
+

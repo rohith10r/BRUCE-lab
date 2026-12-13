@@ -136,7 +136,7 @@ export default function registerTerminalWS(app) {
           if (sessions.size >= 10) {
             send({
               type: "data",
-              data: "\x1b[31m[ctf-hub] session limit reached (10) — close a tab first\x1b[0m\r\n",
+              data: "\x1b[31m[bruce-lab] session limit reached (10) — close a tab first\x1b[0m\r\n",
             });
             send({ type: "exit", exitCode: -1 });
             return;
@@ -146,7 +146,7 @@ export default function registerTerminalWS(app) {
           } catch (err) {
             send({
               type: "data",
-              data: `\x1b[31m[ctf-hub] failed to spawn shell: ${err.message}\x1b[0m\r\n`,
+              data: `\x1b[31m[bruce-lab] failed to spawn shell: ${err.message}\x1b[0m\r\n`,
             });
             send({ type: "exit", exitCode: -1 });
             return;
@@ -197,4 +197,5 @@ export default function registerTerminalWS(app) {
     });
   });
 }
+
 

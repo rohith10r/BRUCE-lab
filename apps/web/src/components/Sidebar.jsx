@@ -38,13 +38,14 @@ export default function Sidebar({ view, setView }) {
         </button>
       ))}
       <div className="mt-auto mb-2 flex flex-col items-center gap-1 w-full">
-        <div className="flex h-10 w-10 items-center justify-center rounded-md text-muted/30 hover:text-muted/60" title="CTF Hub">
+        <div className="flex h-10 w-10 items-center justify-center rounded-md text-muted/30 hover:text-muted/60" title="Bruce Lab">
           <Shield size={18} />
         </div>
         <span className="text-[9px] text-muted/40 rotate-90 origin-center whitespace-nowrap">
-          🔐 crafted by rohith — CTF Hub
+          🔐 crafted by rohith — Bruce Lab
         </span>
       </div>
     </aside>
   );
 }
+

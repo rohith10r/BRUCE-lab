@@ -676,7 +676,7 @@ export default function Challenges({ onOpen, onOpenWeb }) {
               <textarea
                 value={burp}
                 onChange={(e) => setBurp(e.target.value)}
-                placeholder={"oast.example.com callbacks…\nrequests to replay…\npayload notes…"}
+                placeholder={"oast.example.com callbacks…\nrequests to replay…\ntool notes…"}
                 className="input h-24 resize-none font-mono text-[11px]"
               />
             </div>
@@ -1147,3 +1147,5 @@ function HintsPanel({ challenge, onUpdate }) {
     </div>
   );
 }
+
+

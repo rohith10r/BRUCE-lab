@@ -1,5 +1,5 @@
 #!/bin/bash
-# CTF Hub — no-sudo Kali toolset restore (ADDITIVE ONLY)
+# Bruce Lab — no-sudo Kali toolset restore (ADDITIVE ONLY)
 # Extracts missing packages into ~/.local/opt/kali-tools/root (merged, never wiped).
 # Also installs: zsteg (gem --user). Python tools via apt debs (pip breaks on PEP 668/Python 3.14).
 # Never runs: apt install, dpkg -P, rm on existing tool trees.
@@ -9,18 +9,18 @@ PREFIX="$HOME/.local/opt/kali-tools"
 ROOT="$PREFIX/root"
 DEBS="$PREFIX/debs"
 PROFILE="$HOME/.profile"
-MARKER="# ctf-hub forensics tools"
-GEM_MARKER="# ctf-hub gem tools"
-PD_MARKER="# ctf-hub pdtools"
-PY_MARKER="# ctf-hub python packages"
-LOG="$HOME/ctf-hub-restore.log"
+MARKER="# bruce-lab forensics tools"
+GEM_MARKER="# bruce-lab gem tools"
+PD_MARKER="# bruce-lab pdtools"
+PY_MARKER="# bruce-lab python packages"
+LOG="$HOME/bruce-lab-restore.log"
 APT_USER="$HOME/.local/opt/kali-apt"
 APT_OPTS=(-o "Dir::State::Lists=$APT_USER/lists" -o "Dir::Cache=$APT_USER/cache")
 
 mkdir -p "$ROOT" "$DEBS" "$APT_USER/lists/partial" "$APT_USER/cache/archives/partial"
 exec > >(tee -a "$LOG") 2>&1
 
-echo "=== CTF Hub toolset restore: $(date -Iseconds) ==="
+echo "=== Bruce Lab toolset restore: $(date -Iseconds) ==="
 echo "PREFIX=$PREFIX (existing trees are merged into, never deleted)"
 
 # --- helpers ---
@@ -104,7 +104,7 @@ done
 if ! grep -qF "$MARKER" "$PROFILE" 2>/dev/null; then
   cat >> "$PROFILE" <<'EOF'
 
-# ctf-hub forensics tools
+# bruce-lab forensics tools
 export PATH="$HOME/.local/opt/kali-tools/root/usr/bin:$PATH"
 export LD_LIBRARY_PATH="$HOME/.local/opt/kali-tools/root/usr/lib/x86_64-linux-gnu:$HOME/.local/opt/kali-tools/root/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export PERL5LIB="$HOME/.local/opt/kali-tools/root/usr/share/perl5${PERL5LIB:+:$PERL5LIB}"
@@ -220,3 +220,4 @@ echo "SUMMARY ok=$ok miss=$miss fail=$fail"
 
 echo "=== restore complete: $(date -Iseconds) ==="
 echo "Log: $LOG"
+

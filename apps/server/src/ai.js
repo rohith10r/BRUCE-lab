@@ -720,7 +720,7 @@ export default function registerAIRoutes(app) {
         : "";
 
       const agentPrompt = [
-        "You are an autonomous CTF agent operating inside CTF Hub.",
+        "You are an autonomous CTF agent operating inside Bruce Lab.",
         "Use tools aggressively. Iterate until the task is done or blocked.",
         contextBlock,
         failBlock,
@@ -1020,7 +1020,7 @@ export default function registerAIRoutes(app) {
       const contextBlock = buildHubContext({ challengeId, machineId });
       const catalog = await renderToolCatalog({ webOnly: false });
       const agentPrompt = [
-        "You are an autonomous CTF agent operating inside CTF Hub.",
+        "You are an autonomous CTF agent operating inside Bruce Lab.",
         "Use tools aggressively. Iterate until the task is done or blocked.",
         contextBlock,
         TOOL_INSTRUCTIONS(catalog),
@@ -1135,3 +1135,4 @@ export default function registerAIRoutes(app) {
     }
   });
 }
+

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# CTF Hub — security regression check (Bash version for CI / Linux)
+# Bruce Lab — security regression check (Bash version for CI / Linux)
 # Runs: npm test, checks for common security issues, validates config
 
 set -euo pipefail
@@ -9,7 +9,7 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-REPO_ROOT="/mnt/c/Users/ROHITH/ctf-hub"
+REPO_ROOT="/mnt/c/Users/ROHITH/bruce-lab"
 cd "$REPO_ROOT"
 
 PASS=0
@@ -42,7 +42,7 @@ warn() {
   fi
 }
 
-echo "=== CTF Hub Security Regression Check ==="
+echo "=== Bruce Lab Security Regression Check ==="
 echo ""
 
 # 1. Unit tests pass
