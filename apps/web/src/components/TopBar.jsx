@@ -39,7 +39,7 @@ export default function TopBar({ view, setView }) {
             </svg>
           </span>
           <span className="text-sm font-semibold tracking-tight">
-            CTF <span className="text-accent">HUB</span>
+            Bruce <span className="text-accent">Lab</span>
           </span>
         </div>
         <nav className="flex items-center gap-0.5">
