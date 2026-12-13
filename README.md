@@ -33,7 +33,7 @@ All local. No cloud. Your data never leaves your machine.
 
 ## Demo
 
-| Terminal | Challenges | Forensics |
+| Terminal | Forensics | Challenges |
 |----------|------------|-----------|
 | ![Terminal](docs/01-dashboard.png) | ![Challenges](docs/02-challenges.png) | ![Forensics](docs/03-forensic.png) |
 
