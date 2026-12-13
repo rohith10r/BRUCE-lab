@@ -1,5 +1,5 @@
 {
-  "name": "@ctf-hub/server",
+  "name": "@bruce-lab/server",
   "version": "1.0.0",
   "private": true,
   "type": "module",
