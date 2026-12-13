@@ -6,17 +6,14 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     container_name: ctf-hub-dev
-    # Shell prompt renders as bruce@kali (user renamed in Dockerfile.dev)
     hostname: kali
     ports:
       - "127.0.0.1:4781:4781"
       - "127.0.0.1:5173:5173"
     volumes:
-      # Server in this layout runs from /app/server/src, so db.js resolves
-      # ../../../data -> /data (NOT /app/data). Mount both so every path works.
       - ./data:/data
       - ./data:/app/data
-      - ./apps/server:/app/server:ro
+      - ./apps/server:/app/apps/server:ro
       - ./apps/web:/app/web
     environment:
       - NODE_ENV=development

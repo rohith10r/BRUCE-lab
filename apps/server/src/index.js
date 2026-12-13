@@ -24,6 +24,7 @@ import { registerSecurity, buildAllowlist } from "./security.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const publicDir = join(__dirname, "..", "public");
+const isProd = process.env.NODE_ENV === "production";
 
 export async function createApp() {
   const app = Fastify({ logger: { level: "warn" } });
@@ -37,11 +38,13 @@ export async function createApp() {
   });
   await app.register(websocket);
 
-  await app.register(fastifyStatic, {
-    root: publicDir,
-    prefix: "/",
-    decorateReply: false,
-  });
+  if (isProd) {
+    await app.register(fastifyStatic, {
+      root: publicDir,
+      prefix: "/",
+      decorateReply: false,
+    });
+  }
 
   // Allow DELETE/PUT with content-type: application/json and an empty body
   // (Fastify otherwise rejects with FST_ERR_CTP_EMPTY_JSON_BODY).

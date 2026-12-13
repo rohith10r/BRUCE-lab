@@ -50,4 +50,4 @@ ENV NODE_ENV=development PORT=4781 WEB_PORT=5173
 EXPOSE 4781 5173
 
 # Run both servers
-CMD ["sh", "-c", "cd /app/server && node src/index.js & cd /app/web && npx vite --port 5173 --host 0.0.0.0"]
+CMD ["sh", "-c", "cd /app/apps/server && node src/index.js & cd /app/web && npx vite --port 5173 --host 0.0.0.0"]
