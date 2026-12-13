@@ -1,6 +1,6 @@
 # Bruce Lab
 
-![Bruce Lab Banner](docs/07-banner.png)
+![Bruce Lab Banner](docs/banner.png)
 
 *A unified CTF workspace where terminals, tools, AI, and notes are connected in one place.*
 
@@ -33,17 +33,17 @@ All local. No cloud. Your data never leaves your machine.
 
 ## Demo
 
-| Challenges | Terminal |
-|------------|----------|
-| ![Challenges](docs/01-dashboard.png) | ![Terminal](docs/02-workspace.png) |
+| Terminal | Challenges | Forensics |
+|----------|------------|-----------|
+| ![Terminal](docs/01-dashboard.png) | ![Challenges](docs/02-challenges.png) | ![Forensics](docs/03-forensic.png) |
 
-| Forensics | Vault |
-|-----------|-------|
-| ![Forensics](docs/03-forensics.png) | ![Vault](docs/04-automations.png) |
+| Flag Capture | Flag Vault | Loot |
+|--------------|------------|------|
+| ![Flag Capture](docs/04-flag-capture.png) | ![Flag Vault](docs/05-flag-vault.png) | ![Loot](docs/06-loot.png) |
 
-| Loot | Challenges |
-|------|------------|
-| ![Loot](docs/05-rag-search.png) | ![Challenges](docs/06-help-panel.png) |
+| Memory | Automations | Snippets |
+|--------|-------------|----------|
+| ![Memory](docs/07-memory.png) | ![Automations](docs/08-automations.png) | ![Snippets](docs/09-snippets.png) |
 
 ---
 
