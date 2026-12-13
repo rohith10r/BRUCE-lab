@@ -88,6 +88,10 @@ export default function registerDockerRoutes(app) {
   app.get("/api/docker/logs", async (req) => {
     const { id, tail = 100 } = req.query;
     if (!id) return { error: "id required" };
+    // validate container id: short alphanumeric (Docker short IDs) or full 64-char hex
+    if (!/^[a-f0-9]{12,64}$/i.test(String(id))) {
+      return { error: "invalid container id format" };
+    }
     const res = await run("docker", ["logs", "--tail", String(tail), id], {
       timeout: 10000,
     });

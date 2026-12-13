@@ -13,7 +13,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(__dirname, "..", "..", "..", "..", "data");
 const WORDLIST_DIR = join(dataDir, "wordlists");
 const WORDLIST_WIN = join(WORDLIST_DIR, "common.txt");
-const PD_DIR = "/home/BRUCE/.local/pdtools";
+const PD_DIR = process.env.PD_DIR || "/home/BRUCE/.local/pdtools";
+const NUCLEI_TEMPLATES_DIR = process.env.NUCLEI_TEMPLATES_DIR || "/home/BRUCE/nuclei-templates";
 const ALL_STAGES = ["subfinder", "httpx", "nuclei", "ffuf"];
 
 const S = (v, d = "") => (typeof v === "string" ? v : d);
@@ -145,7 +146,7 @@ async function detectReconTools() {
       .filter(Boolean)
   );
   const pd = await wslRun(
-    ["bash", "-c", `test -x '${PD_DIR}/httpx' && echo H; test -x '${PD_DIR}/nuclei' && echo N; test -d /home/BRUCE/nuclei-templates && echo T`],
+    ["bash", "-c", `test -x '${PD_DIR}/httpx' && echo H; test -x '${PD_DIR}/nuclei' && echo N; test -d '${NUCLEI_TEMPLATES_DIR}' && echo T`],
     { timeout: 8000, maxBuffer: 1000 }
   );
   const pdSet = new Set(pd.out.split("\n").map((s) => s.trim()).filter(Boolean));

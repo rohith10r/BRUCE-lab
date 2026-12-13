@@ -55,7 +55,13 @@ const SERVERS = {
   kali: {
     label: "kali-mcp (WSL)",
     command: "wsl.exe",
-    args: ["-d", "kali-linux", "--", "/home/BRUCE/mcp/venv/bin/python", "/home/BRUCE/mcp/server.py"],
+    args: [
+      "-d",
+      "kali-linux",
+      "--",
+      process.env.KALI_MCP_PYTHON || "/home/BRUCE/mcp/venv/bin/python",
+      process.env.KALI_MCP_SERVER || "/home/BRUCE/mcp/server.py",
+    ],
     cwd: home,
     enabled: true,
     webCtf: true,

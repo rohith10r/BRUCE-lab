@@ -1,6 +1,9 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
+import fastifyStatic from "@fastify/static";
 import websocket from "@fastify/websocket";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
 import apiRoutes from "./routes/api.js";
 import registerTerminalWS from "./terminal.js";
 import registerAIRoutes from "./ai.js";
@@ -18,17 +21,27 @@ import registerBackupRoutes from "./backup.js";
 import { registerFlagEvents } from "./flags.js";
 import { registerSecurity, buildAllowlist } from "./security.js";
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const publicDir = join(__dirname, "..", "public");
+
 export async function createApp() {
   const app = Fastify({ logger: { level: "warn" } });
 
   await app.register(cors, {
     origin: (origin, cb) => {
-      if (!origin) return cb(null, true); // non-browser clients
+      if (!origin) return cb(null, true);
       if (buildAllowlist().origins.has(String(origin).toLowerCase())) return cb(null, true);
-      return cb(null, false); // Return false instead of throwing Error
+      return cb(null, false);
     },
   });
   await app.register(websocket);
+
+  await app.register(fastifyStatic, {
+    root: publicDir,
+    prefix: "/",
+    decorateReply: false,
+  });
 
   // Allow DELETE/PUT with content-type: application/json and an empty body
   // (Fastify otherwise rejects with FST_ERR_CTP_EMPTY_JSON_BODY).

@@ -719,7 +719,9 @@ export default async function registerForensicsRoutes(app) {
     const method = S(req.body?.method, "binwalk"); // binwalk, foremost, scalpel
     
     let cmd = "";
-    const outDir = join(EVIDENCE_DIR, `extract_${row.id}_${Date.now()}`);
+    const extractId = `${row.id}_${Date.now()}`;
+    const outDirWin = join(EVIDENCE_DIR, `extract_${extractId}`);
+    const outDir = wslPath(outDirWin);
     
     try {
       if (method === "binwalk") {
@@ -750,7 +752,7 @@ export default async function registerForensicsRoutes(app) {
       
       return {
         method,
-        outputDir: outDir,
+        outputDir: outDirWin,
         extractedFiles: files.length,
         files: files.slice(0, 20),
         flagsFound: extractedFlags,

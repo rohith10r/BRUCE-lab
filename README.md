@@ -107,6 +107,15 @@ wsl --install -d kali-linux
 ```
 
 #### 2. Install Toolset (inside Kali)
+
+**Option A — no sudo (recommended):** extract missing tools into `~/.local/opt/kali-tools` without a password:
+```bash
+# Run inside Kali WSL
+bash scripts/kali-restore-tools.sh
+```
+The script only **adds** packages (binwalk, foremost, scalpel, steghide, zsteg, pwntools, ropper, …) — it never removes or overwrites your existing tools.
+
+**Option B — apt (needs sudo password):**
 ```bash
 # Run inside Kali WSL
 sudo apt update && sudo apt install -y \
@@ -131,12 +140,16 @@ pip3 install --break-system-packages \
 nmap --version && nuclei -version && ffuf -V && gobuster version
 ```
 
+> **Note:** `gdb` and `radare2` may not install without sudo. The PWN panel's **checksec** works either way (pure-Node fallback).
+
 #### 3. Verify CTF Hub Detects It
 - Open CTF Hub → **Workbench** → New Terminal tab
 - Select **"Kali WSL"** from shell dropdown
 - Run `whoami` → should show your Kali user
 
 > **Tip**: If Kali isn't detected, ensure `wsl.exe` is in your Windows PATH and Kali is the default distro (`wsl --set-default kali-linux`).
+
+> **Native vs Docker terminal:** in **native mode** (`start-ctf-hub.ps1`), the Workbench terminal runs `wsl.exe -d kali-linux -- bash -li` — your real Kali user, home files, and PATH. In **Docker mode**, the terminal runs inside the container's minimal shell.
 
 ---
 
@@ -213,10 +226,44 @@ Register in `apps/server/mcp.js` → tools appear in Agent mode automatically.
 | "AI agent not found" | Ensure binary is in PATH or API key is set; restart server |
 | "WebSocket connection failed" | Server not running (`node src/index.js` on 4781) |
 | "Port 5173 in use" | `npx kill-port 5173` or change vite port |
+| "Shortcut does nothing" | Re-run `powershell -ExecutionPolicy Bypass -File create-shortcut.ps1` |
+| "Both ports busy" | Close old console windows, or re-run `start-ctf-hub.ps1` (kills stale listeners first) |
 
 ---
 
-## Quick Start** (moved below WSL/AI sections)
+## Quick Start
+
+### Desktop Shortcut (Windows) — recommended
+
+```powershell
+# One-time: creates "CTF Hub" on Desktop + Start Menu
+powershell -ExecutionPolicy Bypass -File create-shortcut.ps1
+```
+
+Then **double-click the "CTF Hub" shortcut**. It will:
+1. Free ports **4781** (API) and **5173** (web) if already in use
+2. Start the API server (`apps/server`, `node src/index.js`) in its own console window
+3. Start the web UI (`apps/web`, `npx vite --port 5173 --host 127.0.0.1`) in its own console window
+4. Wait until `GET /api/health` returns 200 (≤ ~20s)
+5. Open **http://localhost:5173** in your default browser
+
+**Stop:** close the two console windows the launcher opened (API + web).
+
+**Manual launch (no shortcut):**
+```powershell
+powershell -ExecutionPolicy Bypass -File start-ctf-hub.ps1          # also opens browser
+powershell -ExecutionPolicy Bypass -File start-ctf-hub.ps1 -NoBrowser
+```
+
+> These scripts live at the repo root. If you move the repo, re-run `create-shortcut.ps1` so the shortcut picks up the new path.
+
+### Docker (dev environment)
+
+```bash
+docker compose -f docker-compose.dev.yml up   # API 4781 + web 5173 on 127.0.0.1
+docker compose -f docker-compose.dev.yml down
+```
+In Docker mode the terminal is the container shell (`bruce@kali`), not your WSL instance.
 
 ---
 
@@ -334,24 +381,14 @@ CTF Hub works with any AI agent — local CLI (opencode, Claude Code) or API-bas
 ## Testing
 
 ```bash
-# Unit / integration (11 suites, 316 tests)
-node test-trash.mjs
-node test-automations.mjs
-node test-e2e.mjs
-node test-new-features.mjs
-node test-forensics.mjs
-node test-flaghunter.mjs
-node test-pwn.mjs
-node test-recon.mjs
-node test-agent-runs.mjs
-node test-backup.mjs
-node test-hardfeatures.mjs
+# Unit / integration (6 security tests)
+npm test
 
 # E2E (Playwright)
 npx playwright test tests/rag-search.spec.js
 ```
 
-All 318 tests pass in CI.
+6 unit tests + 2 E2E tests pass in CI.
 
 ---
 
@@ -388,8 +425,8 @@ cd apps/server && node --watch src/index.js
 - Default ports: `4781` (API/WS), `5173` (web). Do not open these on public interfaces.
 
 ### Authentication & Secrets
-- No default passwords. All credentials read from environment variables.
-- Copy `.env.example` → `.env` and set your keys:
+- No authentication (single-user local tool). All credentials read from environment variables.
+- Copy `.env.example` → `.env` and set your AI API keys:
   ```bash
   cp .env.example .env
   # Edit .env with your API keys

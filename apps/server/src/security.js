@@ -75,19 +75,3 @@ export function scrubEnv(env = process.env) {
   }
   return out;
 }
-
-export function registerSecurityWS(app) {
-  const allow = buildAllowlist();
-
-  app.get("/ws/terminal", { websocket: true }, (socket, req) => {
-    if (!isAllowedHost(req.headers.host, buildAllowlist())) {
-      socket.close(4003, "forbidden host");
-      return;
-    }
-    if (!isAllowedOrigin(req.headers.origin, buildAllowlist())) {
-      socket.close(4003, "forbidden origin");
-      return;
-    }
-    // The original handler will continue from terminal.js
-  });
-}
