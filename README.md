@@ -37,11 +37,11 @@ All local. No cloud. Your data never leaves your machine.
 |----------|------------|-----------|
 | ![Terminal](docs/01-dashboard.png) | ![Challenges](docs/02-challenges.png) | ![Forensics](docs/03-forensic.png) |
 
-| Flag Capture | Flag Vault | Loot |
+| Flag Capture | Loot | Memory |
 |--------------|------------|------|
 | ![Flag Capture](docs/04-flag-capture.png) | ![Flag Vault](docs/05-flag-vault.png) | ![Loot](docs/06-loot.png) |
 
-| Memory | Automations | Snippets |
+| Snippets | Automations | Vault |
 |--------|-------------|----------|
 | ![Memory](docs/07-memory.png) | ![Automations](docs/08-automations.png) | ![Snippets](docs/09-snippets.png) |
 
