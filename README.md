@@ -33,17 +33,17 @@ All local. No cloud. Your data never leaves your machine.
 
 ## Demo
 
-| Dashboard | Workspace |
-|-----------|-----------|
-| ![Dashboard](docs/01-dashboard.png) | ![Workspace](docs/02-workspace.png) |
+| Challenges | Terminal |
+|------------|----------|
+| ![Challenges](docs/01-dashboard.png) | ![Terminal](docs/02-workspace.png) |
 
-| Forensics | Automations |
-|-----------|-------------|
-| ![Forensics](docs/03-forensics.png) | ![Automations](docs/04-automations.png) |
+| Forensics | Vault |
+|-----------|-------|
+| ![Forensics](docs/03-forensics.png) | ![Vault](docs/04-automations.png) |
 
-| RAG Search | Help Panel |
-|------------|------------|
-| ![RAG Search](docs/05-rag-search.png) | ![Help Panel](docs/06-help-panel.png) |
+| Loot | Challenges |
+|------|------------|
+| ![Loot](docs/05-rag-search.png) | ![Challenges](docs/06-help-panel.png) |
 
 ---
 
